@@ -1,11 +1,82 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
 <body>
-    
+
+  <h1> Pink Panther</h1>
+  <p class="subtitle">Pick your favourite character!</p>
+
+  <div class="card">
+    <label for="characterSelect">Choose a Character:</label>
+    <select id="characterSelect" onchange="changeCharacter()">
+      <option value="pink_panther">Pink Panther</option>
+      <option value="inspector_clouseau">Inspector Clouseau</option>
+      <option value="little_man">The Little Man</option>
+      <option value="aardvark">The Aardvark</option>
+      <option value="ant">The Ant</option>
+    </select>
+
+    <div class="image-container">
+      <img id="charImage" src="" alt="Character Image" />
+    </div>
+
+    <div class="char-name" id="charName">Pink Panther</div>
+    <div class="char-desc" id="charDesc">The cool, suave, and stylish pink feline hero of the show!</div>
+   
+  </div>
+
+  <script>
+    const characters = {
+      pink_panther: {
+        name: "Pink Panther",
+        desc: "The cool, suave, and stylish pink feline hero of the show!",
+        img: "https://s2.dmcdn.net/u/5fQe91SQxx2PUqL_W/240x240"
+      },
+      inspector_clouseau: {
+        name: "Inspector Clouseau",
+        desc: "The bumbling, accident-prone French detective always on a case.",
+        img: "https://i.pinimg.com/236x/ea/7e/99/ea7e99d5403fef738f2ccd1601e518b1.jpg"
+      },
+      little_man: {
+        name: "The Little Man",
+        desc: "The unlucky little fellow who always ends up in hilarious trouble with Panther.",
+        img: "https://static.wikia.nocookie.net/pinkpanther/images/9/98/D960bba2a688de5a4f306a04ccbc3b80.jpg"
+      },
+      aardvark: {
+        name: "The Aardvark",
+        desc: "The big, grumpy aardvark who is always trying to eat ants.",
+        img: "https://static.wikia.nocookie.net/pinkpanther/images/6/65/Aardvarknbaa.png"
+      },
+      ant: {
+        name: "The Ant",
+        desc: "The clever little ant who outwits the Aardvark every time!",
+        img: "https://static.wikitide.net/loathsomecharacterswiki/3/38/23e715c1638945f9adb4137eae03612c.jpg"
+      }
+    };
+
+    function changeCharacter() {
+      const select = document.getElementById("characterSelect");
+      const selected = select.value;
+      const char = characters[selected];
+
+      const img = document.getElementById("charImage");
+      img.style.opacity = "0";
+
+      setTimeout(() => {
+        img.src = char.img;
+        img.alt = char.name;
+        img.onload = () => { img.style.opacity = "1"; };
+        img.onerror = () => {
+          img.src = "https://placehold.co/260x260/ff69b4/white?text=" + encodeURIComponent(char.name);
+          img.style.opacity = "1";
+        };
+      }, 300);
+
+      document.getElementById("charName").textContent = char.name;
+      document.getElementById("charDesc").textContent = char.desc;
+    }
+
+    changeCharacter();
+  </script>
+
 </body>
 </html>
